@@ -1,0 +1,31 @@
+<aside id="viewer" class="spatial">
+<div class="viewerhead">
+ <div id="dimension" class="seg"><button id="use3" aria-pressed="true">3D 结构</button><button id="use2" aria-pressed="false">平面配色</button></div>
+ <button id="pin" class="link">固定当前款对比</button>
+ <button id="fullscreen" title="放大预览 / Esc 退出" aria-label="放大预览">⛶</button>
+</div>
+<div id="flat" hidden><!--OLD--><p class="hint under">平面图只对比颜色，握条、护角与内收量请看 3D。</p></div>
+<div id="space">
+ <div id="surface">
+  <canvas id="scene" tabindex="0" aria-label="三维模型，拖动旋转，滚轮缩放，右键拖动平移，方向键旋转，按 0 复位"></canvas>
+  <canvas id="measure" aria-hidden="true"></canvas>
+  <div id="stageStatus" role="status">正在读取工程网格…</div>
+  <div id="tools">
+   <button id="mark" aria-pressed="true" title="显示或隐藏尺寸标注">尺寸</button><button id="home3" title="复位视角 (0)" aria-label="复位视角">⌂</button>
+   <button id="spin" title="自动旋转" aria-label="自动旋转" aria-pressed="false">↻</button>
+   <button id="near" title="放大" aria-label="放大">＋</button>
+   <button id="far" title="缩小" aria-label="缩小">−</button>
+   <button id="snap3" title="保存当前 3D 视图" aria-label="保存当前三维视图"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  </div>
+  <div id="axis" aria-hidden="true"></div><span id="zoomtxt">100%</span>
+ </div>
+ <div id="cap3"></div>
+ <div class="seg" id="views"></div>
+ <div id="parts3"><button id="allOn" aria-label="全部零件显示">全显</button></div>
+ <div class="assembly">
+ <div class="line3"><button id="play3">▶ 拆解</button><input type="range" id="pull" min="0" max="1000" step="1" value="0" aria-label="拆装进度"><button id="explode">展开</button></div>
+ <div id="steps"></div><div id="stepnote" aria-live="polite"></div>
+ </div>
+ <div class="guide3">拖动旋转 · 滚轮缩放 · 右键平移 · 双击复位　<span>青色手机为示意件</span></div>
+</div>
+</aside>

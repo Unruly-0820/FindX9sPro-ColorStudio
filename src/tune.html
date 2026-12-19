@@ -1,0 +1,22 @@
+<div id="tune">
+<div class="between"><b>尺寸微调 · mm</b><button class="link" id="resetDims">恢复本款参数及孔位</button></div>
+<label>基础侧壁厚<input id="wall" type="range" min="0.8" max="3" step="0.05"><output id="wallVal"></output></label>
+<label>背板厚度<input id="back" type="range" min="1.8" max="3.6" step="0.2"><output id="backVal"></output></label>
+<label>屏幕保护唇<input id="lip" type="range" min="0.5" max="2.7" step="0.1"><output id="lipVal"></output></label>
+<p class="hint" id="sizeNote"></p>
+<div id="tuning"><label>镜框上下总隙<input type="range" id="gap" min="4" max="36" step="2"><output id="gapVal"></output></label></div>
+<label>镜框加高<input type="range" id="rise" min="24" max="48" step="2"><output id="riseVal"></output></label>
+<details id="slitEdit" open><summary>四角安装缝 <small>背面视角</small></summary>
+<div id="slotRows"></div><div class="between"><button class="link" id="allSlot">四缝同高</button><button class="link" id="resetSlot">恢复本款安装缝</button></div>
+<p class="hint" id="flexnote"></p></details>
+<details id="portEdit"><summary>四周开孔 <small id="holeCount">7 个孔位</small></summary>
+<div class="between"><select id="whichPort" aria-label="选择开孔"></select><button class="link" id="look">正对孔位</button></div>
+<div class="edgeSelect" id="activeExtra" hidden><select id="editSide" aria-label="修改侧边"></select><select id="editKind" aria-label="孔型"></select></div>
+<div id="phoneMatch"><span id="matchReadout"></span><button id="centerPhone" class="link" title="保留孔宽与孔高">对齐手机</button></div>
+<div id="portRows"></div>
+<p class="hint" id="cordDepth" hidden></p><p class="hint" id="boundsMsg" role="status"></p>
+<div class="between"><button class="link" id="restorePort">还原当前孔</button><button class="link" id="restoreAllPorts">恢复基准孔位</button></div>
+<div class="edgeSelect"><select id="newEdge" aria-label="新增孔所在侧边"></select><select id="newKind" aria-label="新增孔类型"></select><button id="newHole">＋ 新增</button></div>
+<p class="hint">挂绳孔为两个贯通孔，中心距可调。可新增多组，孔距提示不拦截导出。手机模型按 9553c8eb 版定位，不随外壳孔位改变。</p>
+</details><p class="hint">镜框加高从壳背起算。改缝、孔、侧壁或保护唇换第 1 盘，改背板厚度换第 2 盘，改加高只换第 3 盘。导出包含当前尺寸。</p>
+</div>

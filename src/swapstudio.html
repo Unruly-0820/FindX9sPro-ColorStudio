@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>乘风青 · 手机壳设计室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#162e34;font:14px/1.55 "Microsoft YaHei",sans-serif}main{width:min(1210px,96%);margin:auto;padding:22px 0}header,.between,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin:0 0 18px}h1{font-size:24px;letter-spacing:.5px;margin:1px 0}small{font:600 11px/1.5 Arial;letter-spacing:2.4px;color:#32766f}.row{justify-content:flex-start;flex-wrap:wrap;gap:6px}button,select{font:inherit;border:1px solid #d6dedc;background:white;color:inherit;cursor:pointer;padding:8px 13px;border-radius:10px;transition:background .14s,box-shadow .14s}button:hover{box-shadow:0 0 0 2px #86aaa84f}button:focus-visible{outline:3px solid #4d8796;outline-offset:3px}.primary,button[aria-pressed=true]:not(.color){color:#fff;background:#155d58;border-color:#155d58}.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+aside{position:sticky;top:14px;background:radial-gradient(ellipse at 52% 37%,#fbfffc 0,#e1ecea 68%,#d7e2e2);border:1px solid #dce6e5;border-radius:24px;padding:18px;min-width:0}.stage{display:flex;justify-content:center;align-items:center;min-height:clamp(400px,69vh,820px)}figure{margin:0;min-width:0;text-align:center;flex:1}canvas{width:auto;height:auto;max-height:clamp(360px,65vh,775px);max-width:100%;vertical-align:middle;filter:drop-shadow(7px 14px 10px #142e3d26)}figcaption{font-size:13px;padding-top:7px;font-weight:600}#caption{font-size:17px}.hint{color:#546b6a;font-size:12px}.under{text-align:center;margin-top:12px}section{min-width:0;background:#fff;border:1px solid #e4e8e7;border-radius:22px;padding:22px 24px}h2{font-size:15px;margin:0 0 10px}.models{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.models button{padding:8px 3px;line-height:1.45}.models span{display:block;font-size:11px;opacity:.78}.models button[aria-pressed=true]{background:#e1f3ed;color:#13584f;border-color:#398b7e;font-weight:600}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0 12px}.seg{display:flex;background:#f1f4f3;border-radius:10px;padding:3px}.seg button{font-size:13px;flex:1;padding:6px 2px;background:transparent;border:0}.seg button[aria-pressed=true]{color:#144e48;background:white;box-shadow:0 1px 4px #1233}.part{padding:10px 0 11px;border-top:1px solid #e6ebe9}.part b{font-size:14px}.part span{font-size:13px;color:#426461}.swatches{display:grid;grid-template-columns:repeat(14,1fr);gap:7px;margin:8px 2px 1px}.color{padding:0;width:100%;aspect-ratio:1;max-height:32px;border-radius:50%;border:1px solid #0002}.color[aria-pressed=true]{outline:2px solid #173e3e;outline-offset:2px}.color:disabled{opacity:.1;cursor:default;box-shadow:none}.color:enabled:hover{transform:scale(1.1)}.color:last-child{background:repeating-linear-gradient(135deg,#f8ffff 0 4px,#c4deda 4px 8px)}details{margin-top:12px;padding:13px 16px;border-radius:12px;background:#f1f6f4;font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.file{margin:10px 0}p{margin:7px 0}.link{background:none;color:#14605c;border:0;padding:5px;font-size:13px}.tag{font-size:12px;color:#436661;padding:6px 10px;border-radius:22px;background:#fff9}#note{color:#985127;font-size:12px}.mobile{display:none}
+@media(max-width:960px){.layout{grid-template-columns: .86fr 1.14fr;gap:12px}.swatches{gap:5px}section{padding:16px}.controls{gap:8px}aside{padding:12px}.stage{min-height:0}}
+@media(max-width:760px){main{padding:10px 0;width:96%}h1{font-size:18px}small{font-size:9px;letter-spacing:.8px}header{margin:0 5px 10px}header button{font-size:12px;padding:7px 9px}.layout{display:block}aside{top:0;z-index:3;border-radius:16px;padding:6px 10px 8px}.stage{min-height:0}canvas{height:28vh;max-height:290px}aside .between{position:absolute;left:10px;right:10px;top:8px;z-index:2}.tag{display:none}#pin{margin-left:auto;font-size:11px;padding:5px 8px}aside.paired .between{position:static}aside.paired canvas{height:24vh}#caption,figcaption{font-size:12px;padding:1px 0}.under{display:none}section{margin-top:9px;border-radius:16px;padding:13px}.swatches{gap:6px}.models button{padding:6px 1px;font-size:13px}.part{padding:9px 0}h2{margin-bottom:6px}.controls{padding-top:10px}.seg button{font-size:12px}.mobile{display:block}}
+@media(max-width:480px){.swatches{grid-template-columns:repeat(7,1fr);gap:8px 10px}.color{max-width:32px;justify-self:center}#reset{font-size:12px}header .row{gap:2px}}
+#exportStatus:not(:empty){padding:8px 12px;margin:0 0 10px;background:#dfefeb;border-radius:10px;overflow-wrap:anywhere}#export3mf:disabled{opacity:.5}
+@media(max-width:670px){header{flex-wrap:wrap;gap:7px}header .row{width:100%;justify-content:space-between}header .row button{padding:8px 10px}}
+#mode{margin-bottom:10px}#mode button[aria-pressed=true]{background:#135950;color:white}.models{gap:7px;padding:1px 2px;max-height:206px;overflow-y:auto;scrollbar-color:#abcbc4 transparent;scrollbar-width:thin}.models button{background:#f6f8f8;border-radius:12px;padding:7px 1px}.models img{display:block;height:111px;border-radius:6px;margin:auto;max-width:98%;object-fit:contain}.models span{font-size:13px;opacity:1;margin-top:5px}.models.plates{grid-template-columns:repeat(5,1fr)}.plates img{height:54px;box-shadow:0 1px 3px #183c4133}#intro{font-size:13px;color:#466968;margin:10px 0 0}.hint input{accent-color:#155d58;vertical-align:middle}#export3mf{font-weight:bold}
+@media(max-width:760px){.models img{height:89px}.plates img{height:48px}.models.plates{grid-template-columns:repeat(4,1fr)}.models{gap:5px;max-height:177px}.models span{font-size:12px}.models button{padding:5px 0}#intro{font-size:12px}}
+@media(max-width:460px){#mode button{font-size:11px;padding:8px 0}} .fitpanel{padding:12px 14px 5px;border-radius:14px;background:#f1f7f5;margin:0 0 10px}.fitpanel .seg{width:68%;background:#e2ebe9}.fitpanel .seg button{font-size:12px}.fitpanel b{font-size:13px} @media(max-width:420px){.fitpanel{padding:9px 8px 4px}.fitpanel .seg button{font-size:11px}.fitpanel b{font-size:12px}}#rimdesc{color:#89460d}#rimfit button{white-space:nowrap}.fitpanel .seg button[aria-pressed=true]{color:white;background:#155d58}#caption{font-size:15px}@media(max-width:480px){#caption{font-size:12px}.fitpanel .seg{width:72%}.fitpanel .seg button{font-size:11px}}</style>
+<main>
+<header><div><small>OPPO FIND X9s PRO　 /　 X2D</small><h1>乘风青 · 手机壳设计室</h1></div><div class="row"><button class="link" id="reset">恢复推荐色</button><button id="save">保存配色图</button><button class="primary" id="export3mf" disabled>导出 3MF</button></div></header>
+<div id="exportStatus" role="status"></div><div class="layout"><aside><div class="between"><span class="tag">四角可调　 /　 免胶换框</span><button id="pin">固定当前款对比</button></div><div class="stage"><figure hidden id="frozen"><canvas id="old" width="690" height="1275"></canvas><figcaption id="oldname"></figcaption></figure><figure><canvas id="view" width="690" height="1275"></canvas><figcaption id="caption">正在载入模型…</figcaption></figure></div><div class="under hint">青色机身和透明耗材均为示意，实际透光率取决于壁厚、填充和工艺。</div></aside>
+<section>
+<div class="between"><h2>选择壳体</h2><label class="hint"><input type="checkbox" id="keep"> 保留包边与镜头框配色</label></div>
+<div class="seg" id="mode"></div>
+<div id="models" class="models"></div><p id="intro"></p>
+<div class="controls"><div><h2>防护包边</h2><div id="fm" class="seg"></div></div><div><h2>镜头保护框</h2><div id="rm" class="seg"></div></div></div>
+<div class="fitpanel">
+<div id="cornerline"><div class="between"><b>四角贴合</b><div class="seg" id="fit"></div></div><p class="hint" id="fitdesc"></p></div>
+<div class="between"><b>镜头框上沿</b><div class="seg" id="rimfit"></div></div>
+<p class="hint" id="rimdesc"></p></div>
+<div id="parts"></div><div id="note" aria-live="polite"></div>
+<p class="hint"><b>取下手机，从内侧装入镜头框和第 2 盘零件。</b> 上沿靠近机顶，宽边朝手机，长凸边靠背板，先斜放一侧越过卡边，再放平对孔。装回手机后限位，勿硬压。请在软垫上试装，确认四角扣稳。</p>
+<div class="between"><b>镜头框加高</b><div class="seg" id="heights" style="width:65%"></div></div>
+<details><summary>查看 3MF 分盘与耗材顺序</summary><div id="files"></div><p>每次导出右侧当前方案，固定的对比款不包含在内。请用 Bambu Studio 打开工程，逐盘核对实际线轴和打印板，再切片。</p>
+<p>第三盘宽边贴床打印。镜头框总高为所选加高量加 2.2 mm，正视图不显示高度差。装壳实测镜片突出量后选框，检查超广角和闪光灯。透明度和色值为示意。</p></details>
+</section></div></main>
+<script>
+const atlas=DATA_JSON;
+const $=id=>document.getElementById(id);
+const names=['红色','绿色','蓝色','天蓝色','粉色','黄色','肉色','品红','黑色','白色','棕色','灰色','橙色','透明色'];
+const hex=['dc3833','37a558','1752b7','67c4f0','f7b4cd','ffda26','f1c29b','d90c86','22242a','f7f7f7','835638','85898f','ff7424','c0e5e5'].map(x=>'#'+x);
+const designs=[["冰川雾窗", "Mist", [9, 3, 13], []], ["行旅竖纹", "Cabin", [11, 8, 12], []], ["潮汐握脊", "Surf", [8, 3, 3], []], ["轻环留白", "Halo", [2, 9, 9], []], ["交叉桁架", "Bridge", [8, 12, 12], []], ["潮汐礁石", "Tide", [9, 9, 3], []], ["疾风百叶", "Vector", [2, 8, 5], []], ["落日拱廊", "Dawn", [9, 12, 12], []], ["月下猫", "Nocturne", [8, 5, 8, 6, 5], ["猫与窗台", "弯月与星"]], ["双鲤", "Koi", [9, 0, 9, 0, 8], ["朱鲤", "墨鲤与水纹"]], ["日弧", "Solstice", [9, 12, 6, 12, 8], ["日轮", "拱线"]], ["环星", "Orbit", [2, 9, 2, 3, 9], ["星球", "光环与星芒"]], ["奶油雏菊", "Bloom", [4, 9, 4, 9, 5], ["花瓣", "花心"]], ["柚子汽水", "Yuzu", [9, 12, 9, 12, 1], ["柑橘", "叶片"]], ["芯片封装", "Die", [8, 3, 8, 11, 3], ["引脚与走线", "芯片"]], ["逐风", "Swifts", [3, 8, 3, 8, 9], ["飞燕", "满月"]], ["海风", "Marina", [9, 2, 2, 9, 0], ["帆与浪", "红日"]], ["相位", "Phase", [8, 8, 9, 8], ["波形"]], ["花窗", "Rosette", [9, 1, 1, 9], ["花窗纹"]], ["探头兔", "Bunny", [4, 9, 4, 9, 7], ["小兔", "爱心与腮红"]], ["纸飞机", "Flight", [3, 9, 3, 9], ["飞机与航迹"]], ["落日", "Dusk", [8, 12, 8, 12, 9], ["夕阳与倒影", "山脊与飞鸟"]], ["青海波", "Ripple", [9, 2, 2, 9], ["波纹"]], ["竞速", "Sprint", [12, 8, 8, 12, 9], ["条纹", "号码与刻度"]], ["月山", "Moon", [9, 3, 2, 9], ["月亮与山景"]], ["赛道", "Track", [8, 12, 8, 12], ["号码与条纹"]], ["素板", "Blank", [13, 9, 13], []]],thumbs=ICON_JSON,info=["加宽护角搭配对角大圆弧透色板。透明 PETG 以雾透示意，实物透色取决于打印参数。", "一体全背，九道圆肩浅槽深 0.60 mm。第 2 盘为内装行李牌。", "左右共 16 条贯穿斜槽，配分段侧握。第 2 盘为中央色条。", "大开窗露出原机背面，屏幕和镜头仍有包边。内装饰圈和上一版圆弧背板可互换。", "四根斜撑汇到菱形中枢，双段握把和加厚护角。", "疏密不同的圆角网孔，三段卵石形侧握。", "斜向平行梁与贯穿色条，两侧连续短肋。", "半圆拱梁与渐短横梁，长弧侧握和内嵌日轮。"];
+const bodyKey=s=>(s.id<8?designs[s.id][1]:'Curve')+'Frame';
+atlas.CurveFrame=atlas.petg;atlas.CurveShade=atlas.petgShade;
+const materials=['PETG','TPU 95A'],heights=[24,36,48],filecolors={3:'Sky',8:'Black',9:'White',12:'Orange'};
+const imgs={},ctx=$('view').getContext('2d'),tmp=document.createElement('canvas');tmp.width=690;tmp.height=1275;const brush=tmp.getContext('2d');
+let state={id:5,fit:2,top:2,mat:[0,0],height:0,colors:designs.map(d=>[...d[2].slice(2)]),outer:[9,9]},pinned=null;
+const actual=(s=state)=>[...s.outer.map((c,i)=>s.mat[i]?8:c),...s.colors[s.id]];
+const desc=s=>['防护包边','镜头框',s.id<4?['透色背板','行李牌','中置色条','开窗内圈'][s.id]:s.id<8?'专用嵌件':'背板底色',...designs[s.id][3]];
+function group(id,items,act,style=false){
+ items.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=s;b.onclick=()=>{act(i);render()};$(id).append(b)})
+}
+function select(id,n){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
+const last=[0,5,21],cat=i=>i<4?0:i<8?1:2;
+function change(i){state.id=i;last[cat(i)]=i;if(!$('keep').checked)state.outer=designs[i][2].slice(0,2)}
+group('mode',['日常新款 · 4 款','镂空骨架 · 4 款','圆弧全背 · 19 款'],i=>change(last[i]));
+group('models',designs.map((d,i)=>'<img alt="" src="'+thumbs[i]+'"><span>'+d[0]+'</span>'),change);
+['fm','rm'].forEach((id,p)=>group(id,materials,i=>state.mat[p]=i));
+const level=s=>s.fit;
+function shellKey(s){
+ const n=bodyKey(s).slice(0,-5),k=['Base','A','B'][s.fit];
+ if(s.top===2)return n+'_'+k+'_Pair';
+ if(!s.fit)return bodyKey(s);
+ return n==='Curve'?'Corner'+k:n+'_'+k+'_Old';
+}
+const maskName=s=>['rim','rim1','rim2'][s.top];
+const fitname=s=>['原版','A 轻收','B 加收'][level(s)];
+group('fit',['原版','A 轻收','B 加收'],i=>state.fit=i);
+group('rimfit',['原版','仅内沿','同步 1 mm'],i=>state.top=i);
+group('heights',heights.map(x=>x/10+' mm'),i=>state.height=i);
+for(let i=0;i<5;i++){
+ let line=document.createElement('div');line.className='part';line.id='part'+i;
+ line.innerHTML='<div class="between"><b></b><span></span></div><div class="swatches"></div>';
+ names.forEach((n,j)=>{const b=document.createElement('button');b.className='color';b.title=n;b.setAttribute('aria-label',n);if(j!==13)b.style.background=hex[j];
+ b.onclick=()=>{if(i<2)state.outer[i]=j;else state.colors[state.id][i-2]=j;render()};
+ line.lastElementChild.append(b)});$('parts').append(line)
+}
+function paint(key,c,shadow=false){
+ brush.globalCompositeOperation='source-over';brush.clearRect(0,0,690,1275);brush.drawImage(imgs[key],0,0);
+ brush.globalCompositeOperation='source-in';if(c===hex[13]&&['MistTab','panel'].includes(key))brush.drawImage(imgs.frost,0,0);else{brush.fillStyle=c;brush.fillRect(0,0,690,1275)}
+ ctx.save();if(shadow){ctx.shadowColor='#0b292b80';ctx.shadowBlur=5;ctx.shadowOffsetY=4}ctx.drawImage(tmp,0,0);ctx.restore()
+}
+function title(s){return (s.id<8?'':'圆弧 · ')+designs[s.id][0]+'　·　'+names[actual(s)[0]]+'包边'+(true?' · '+fitname(s):'')+([' · 原上沿',' · 仅内沿',' · 同步'][s.top])+' · '+heights[s.height]/10+' mm'}
+function render(){
+ if(!imgs.cam)return;
+ const s=state,d=designs[s.id],c=actual(),f=bodyKey(s),open=s.id<8,roles=desc(s);
+ ctx.clearRect(0,0,690,1275);if(open)ctx.drawImage(imgs.phone,0,0);paint(f,hex[c[0]],open);ctx.drawImage(imgs[open?d[1]+'Shade':'CurveShade'],0,0);
+ ctx.drawImage(imgs.cam,0,0);if(s.top===2)paint('pairBridge',hex[c[0]]);paint(maskName(s),hex[c[1]],true);paint(open?d[1]+'Seam':'seam','#162428');paint(open?d[1]+'Tab':'panel',hex[c[2]]);
+ for(let j=3;j<c.length;j++)paint(d[1]+(j-1),hex[c[j]]);
+ $('caption').textContent=title(s);
+ select('mode',cat(s.id));
+ $('intro').textContent=s.id<4?info[s.id]:open?info[s.id]+' 青色区域为镂空，须用同款第 2 盘嵌件。':'圆弧包边与整张换板，背板单边间隙 0.08 mm。调整四角只需换第 1 盘，切换到同步版需配套更换第 1 和第 3 盘。';
+ $('models').classList.toggle('plates',!open);
+ [...$('models').children].forEach((b,i)=>b.hidden=cat(i)!==cat(s.id));
+ $('cornerline').hidden=false;
+ select('fit',level(s));select('rimfit',s.top);
+ $('fitdesc').textContent=['保持原版四角内弧和开槽。','圆角侧壁内收 0.12 mm，屏幕侧内收 0.20 mm。','圆角侧壁内收 0.20 mm，屏幕侧内收 0.30 mm。直边不缩放。'][level(s)];
+ $('rimdesc').textContent=['原壳开口与原版镜头框。','沿用旧壳开口，只有镜头框内沿内收 1 mm。','壳体开口与镜头框上沿同步内收 1 mm。请配套打印第 1、3 盘，勿与旧版混装。'][s.top];
+ select('models',s.id);
+ const list=$('models'),btn=list.children[s.id];
+ const r=btn.getBoundingClientRect(),box=list.getBoundingClientRect();
+ if(r.top<box.top||r.bottom>box.bottom)list.scrollTop+=r.top-box.top-4;select('fm',s.mat[0]);select('rm',s.mat[1]);select('heights',s.height);
+ for(let i=0;i<5;i++){
+  const line=$('part'+i);line.hidden=i>=c.length;if(line.hidden)continue;
+  line.querySelector('b').textContent=roles[i];line.querySelector('span').textContent=names[c[i]]+(s.mat[i]?' · TPU':'');
+  [...line.lastElementChild.children].forEach((b,j)=>{b.disabled=!!s.mat[i]&&j!==8;b.setAttribute('aria-pressed',j===c[i]);b.setAttribute('aria-label',roles[i]+' '+names[j])})
+ }
+ const msg=[];if(s.id>=2&&open&&s.mat[0])msg.push('镂空框的 TPU 版本更柔软，建议先用 PETG 试装。');if(new Set(c.slice(2)).size<c.length-2)msg.push('背板有同色区域，部分图案会融入底色。');
+ if(new Set(c.slice(2)).size===3)msg.push('三色工程需为共享喷嘴配置换料。');
+ $('note').textContent=msg.join(' ');
+ showPlan(s);
+ $('export3mf').disabled=false;
+ $('exportStatus').textContent='';
+
+}
+$('reset').onclick=()=>{let a=designs[state.id][2];state.outer=a.slice(0,2);state.colors[state.id]=a.slice(2);render()};
+$('pin').onclick=()=>{
+ pinned=pinned?null:JSON.parse(JSON.stringify(state));$('frozen').hidden=!pinned;document.querySelector('aside').classList.toggle('paired',!!pinned);
+ if(pinned){const t=$('old').getContext('2d');t.clearRect(0,0,690,1275);t.drawImage($('view'),0,0);$('oldname').textContent=title(pinned)}
+ $('pin').textContent=pinned?'结束对比':'固定当前款对比';
+};
+$('save').onclick=()=>{
+ let cases=pinned?[pinned,state]:[state],pic=document.createElement('canvas');pic.width=800*cases.length;pic.height=1720;let g=pic.getContext('2d');
+ g.fillStyle='#eaf1f0';g.fillRect(0,0,pic.width,pic.height);
+ cases.forEach((s,i)=>{let x=800*i;g.drawImage($(i===0&&pinned?'old':'view'),x+55,10);g.fillStyle='#19383b';g.font='bold 38px Microsoft YaHei';g.fillText('乘风青   /   '+designs[s.id][0]+'   '+designs[s.id][1],x+82,1338);
+ g.font='28px Microsoft YaHei';g.fillText((true?'四角 '+fitname(s)+'    ':'')+(['原镜头框','仅内沿 1 mm','同步 1 mm'][s.top]),x+82,1692);let roles=desc(s);actual(s).forEach((n,j)=>{let y=1400+56*j;g.fillStyle=hex[n];g.fillRect(x+87,y-26,30,30);g.strokeStyle='#607370';g.strokeRect(x+87,y-26,30,30);g.fillStyle='#224048';g.fillText(roles[j]+'   ·   '+names[n]+'   '+(materials[s.mat[j]||0])+(j===1?'   +'+heights[s.height]/10+' mm':''),x+146,y)})});
+ const a=document.createElement('a');a.download='X2D_Daily_'+cases.map(s=>designs[s.id][1]).join('_')+'.png';a.href=pic.toDataURL();a.click()
+};
+/* PROJECT_MODULE */
+Promise.all(Object.entries(atlas).map(async ([k,v])=>{let im=new Image();im.src=v;await im.decode();return [k,im]})).then(rows=>{Object.assign(imgs,Object.fromEntries(rows));render()});
+</script></html>
