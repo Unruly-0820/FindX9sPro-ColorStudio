@@ -250,7 +250,7 @@ async function sync(s){
   viewer.dataset.bounds=JSON.stringify(layers.map(e=>e.geo.lo.concat(e.geo.hi)));
   $('stageStatus').hidden=true;wake()
  }catch(err){
-  console.error(err);$('stageStatus').textContent='三维载入失败，请用新版 Chrome 或 Edge 打开。可切换到平面配色。';$('stageStatus').hidden=false
+  if(job!==loading)return;console.error(err);$('stageStatus').textContent=err.message?.includes('四角')?err.message:'三维载入失败，请用新版 Chrome 或 Edge 打开。可切换到平面配色。';$('stageStatus').hidden=false
  }
 }
 return {sync,refresh:wake,inspect:i=>{mode(true);play=0;p=0;innerPrevious=null;visible.fill(true);solo=-1;partsUI();progress();preset(i);wake()},comparison:pin=>{if(pin)mode(false)}};

@@ -19,7 +19,7 @@ sub("select('fit',level(s));", """select('seat',s.seat);
  $('seatdesc').textContent=['原缝高。镜头框上下共 0.40 mm，背板或嵌件单边 0.08 mm。','四缝各缩短 2 mm，镜头框上下共 0.20 mm。背板或嵌件单边 0.04 mm。实测可滑动约 0.4 mm 时可试 P。','四缝各缩短 2 mm，镜头框上下共 0.20 mm。背板或嵌件加四个定位凸点，单点名义过盈 0.06 mm。先空壳试装，过紧请选 S。'][s.seat]+' 同款同接口只换第 1 盘。';
  select('fit',level(s));""")
 sub("if(s.top===2)return n+", "if(s.seat)return n+'_'+k+(s.top===2?'_Pair_':'_Old_')+(s.seat===2?'P':'S');\n if(s.top===2)return n+")
-sub("['原版','A 轻收','B 加收'][level(s)]","['原版','A 轻收','B 加收'][level(s)]+['',' · 短缝 S',' · 补偿 P'][s.seat]")
+sub("fitLabels[level(s)]);","fitLabels[level(s)])+['',' · 短缝 S',' · 补偿 P'][s.seat];")
 sub('保持原版四角内弧和开槽。','保持原版四角内弧和缝宽。')
 sub('背板单边间隙 0.08 mm。','可独立选择包边配合。')
 sub('请配套打印第 1、3 盘，勿与旧版混装。','已用同步版可沿用原镜头框。旧接口改同步版需更换第 1、3 盘。')

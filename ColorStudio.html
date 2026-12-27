@@ -10,7 +10,33 @@ aside{position:sticky;top:14px;background:radial-gradient(ellipse at 52% 37%,#fb
 @media(max-width:670px){header{flex-wrap:wrap;gap:7px}header .row{width:100%;justify-content:space-between}header .row button{padding:8px 10px}}
 #mode{margin-bottom:10px}#mode button[aria-pressed=true]{background:#135950;color:white}.models{gap:7px;padding:1px 2px;max-height:206px;overflow-y:auto;scrollbar-color:#abcbc4 transparent;scrollbar-width:thin}.models button{background:#f6f8f8;border-radius:12px;padding:7px 1px}.models img{display:block;height:111px;border-radius:6px;margin:auto;max-width:98%;object-fit:contain}.models span{font-size:13px;opacity:1;margin-top:5px}.models.plates{grid-template-columns:repeat(5,1fr)}.plates img{height:54px;box-shadow:0 1px 3px #183c4133}#intro{font-size:13px;color:#466968;margin:10px 0 0}.hint input{accent-color:#155d58;vertical-align:middle}#export3mf{font-weight:bold}
 @media(max-width:760px){.models img{height:89px}.plates img{height:48px}.models.plates{grid-template-columns:repeat(4,1fr)}.models{gap:5px;max-height:177px}.models span{font-size:12px}.models button{padding:5px 0}#intro{font-size:12px}}
-@media(max-width:460px){#mode button{font-size:11px;padding:8px 0}} .fitpanel{padding:12px 14px 5px;border-radius:14px;background:#f1f7f5;margin:0 0 10px}.fitpanel .seg{width:68%;background:#e2ebe9}.fitpanel .seg button{font-size:12px}.fitpanel b{font-size:13px} @media(max-width:420px){.fitpanel{padding:9px 8px 4px}.fitpanel .seg button{font-size:11px}.fitpanel b{font-size:12px}}#rimdesc{color:#89460d}#rimfit button{white-space:nowrap}.fitpanel .seg button[aria-pressed=true]{color:white;background:#155d58}#caption{font-size:15px}@media(max-width:480px){#caption{font-size:12px}.fitpanel .seg{width:72%}.fitpanel .seg button{font-size:11px}}[hidden]{display:none!important}
+@media(max-width:460px){#mode button{font-size:11px;padding:8px 0}} .fitpanel{padding:12px 14px 5px;border-radius:14px;background:#f1f7f5;margin:0 0 10px}.fitpanel .seg{width:68%;background:#e2ebe9}.fitpanel .seg button{font-size:12px}.fitpanel b{font-size:13px} @media(max-width:420px){.fitpanel{padding:9px 8px 4px}.fitpanel .seg button{font-size:11px}.fitpanel b{font-size:12px}}#rimdesc{color:#89460d}#rimfit button{white-space:nowrap}.fitpanel .seg button[aria-pressed=true]{color:white;background:#155d58}#caption{font-size:15px}@media(max-width:480px){#caption{font-size:12px}.fitpanel .seg{width:72%}.fitpanel .seg button{font-size:11px}}#cornerline>.between{flex-wrap:wrap;gap:6px}#fit{flex-wrap:wrap;max-width:100%}#fit button{white-space:nowrap;padding:6px 8px}#fitdesc{line-height:1.6}#cornerline .cornerTune{margin:10px 0 6px;background:white;border:1px solid #dae8e3;border-radius:12px;padding:10px 12px;color:#264c4a;font-size:13px;font-variant-numeric:tabular-nums}
+.cornerRow,.cornerAmount{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.cornerTune label{font-weight:650}.cornerTune small{color:#597371;font-weight:400}
+#cornerValue,#edgeValue{width:74px;box-sizing:border-box;font:inherit;font-weight:650;text-align:center;padding:5px 2px;border:1px solid #b8d5cd;border-radius:7px;color:#125950;background:#f5fbf9}
+#cornerSlide,#edgeSlide{width:100%;display:block;accent-color:#16695e;margin:5px 0 0;height:24px;cursor:pointer}
+.cornerScale{position:relative;margin:0 8px;height:22px;font-size:11px;color:#607774}
+.cornerScale span{position:absolute;white-space:nowrap}
+.cornerScale span:nth-child(2){left:28%;transform:translateX(-50%)}
+.cornerScale span:nth-child(3){left:46%;transform:translateX(-50%)}
+.cornerScale span:last-child{right:0}
+#cornerRead{font-size:12px;border-top:1px solid #e1eeeb;padding-top:7px}
+#cornerRead b{color:#126458}#cornerRead[data-tight=true] b{color:#a84d16}
+@media(max-width:430px){.cornerScale{font-size:10px}.cornerTune small{display:block}}
+#cornerline .cornerTune small{letter-spacing:0;font-size:12px}
+#cornerline #cornerTargets{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:3px;background:#f0f6f5;margin-bottom:8px}
+#cornerTargets button{line-height:1.4;font-variant-numeric:tabular-nums}
+#cornerTargets span{display:block;font-size:11px}
+.cornerTools{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px;gap:4px;flex-wrap:wrap}
+.cornerTools label{font-weight:400;cursor:pointer;font-size:12px}
+.cornerTools input{accent-color:#155d58;vertical-align:middle;margin:0 4px 1px 0}
+.cornerTools button{font-size:12px;padding:3px 6px;color:#135e59;border-radius:6px}
+#cornerline [hidden]{display:none!important}
+#edgeSlide:disabled{opacity:.65;cursor:default}
+#edgeValue:disabled{color:#597371;background:#f1f4f3}
+#cornerline #fit{width:auto;flex:1;min-width:min(100%,240px)}
+#cornerline #fit button{padding:6px 2px}
+[hidden]{display:none!important}
 main{width:min(1410px,97%);padding:14px 0}.layout{grid-template-columns:minmax(0,1.16fr) minmax(430px,1fr);gap:18px}header{margin-bottom:12px}
 #viewer{padding:11px 15px;border-radius:20px;top:8px;background:radial-gradient(ellipse at 47% 40%,#fcfefe 2%,#e5eeed 64%,#dce8e6 100%);box-shadow:inset 0 1px 0 #fff}
 .viewerhead,#parts3,.line3,#steps{display:flex;align-items:center;gap:6px}.viewerhead{gap:8px}
@@ -117,7 +143,25 @@ main{width:min(1410px,97%);padding:14px 0}.layout{grid-template-columns:minmax(0
 <div id="models" class="models"></div><p id="intro"></p>
 <div class="controls"><div><h2>防护包边</h2><div id="fm" class="seg"></div></div><div><h2>镜头保护框</h2><div id="rm" class="seg"></div></div></div>
 <div class="fitpanel">
-<div class="between"><b>包边配合</b><div class="seg" id="seat"></div></div><p class="hint" id="seatdesc"></p><div id="cornerline"><div class="between"><b>四角贴合</b><div class="seg" id="fit"></div></div><p class="hint" id="fitdesc"></p></div>
+<div class="between"><b>包边配合</b><div class="seg" id="seat"></div></div><p class="hint" id="seatdesc"></p><div id="cornerline"><div class="between"><b>四角贴合</b><div class="seg" id="fit"></div></div><div class="cornerTune">
+ <div class="cornerTools">
+  <label><input type="checkbox" id="separateCorners">逐角调节 · 背面视角</label>
+  <label><input type="checkbox" id="linkEdge" checked>扣边随侧壁联动</label>
+ </div>
+ <div id="cornerTargets" class="seg" hidden></div>
+ <div class="cornerRow">
+  <label for="cornerSlide"><span id="whichCorner">四角</span>侧壁内收 <small>相对 B 档</small></label>
+  <div class="cornerAmount"><input id="cornerValue" aria-label="四角额外内收，毫米" type="number" step="0.01" min="0" max="0.50" inputmode="decimal"> mm</div>
+ </div>
+ <input id="cornerSlide" type="range" min="0" max="0.50" step="0.01" aria-describedby="cornerRead fitdesc">
+ <div class="cornerScale" aria-hidden="true"><span>B 0</span><span>C 0.14</span><span>D 0.23</span><span>0.50</span></div>
+ <div class="cornerRow">
+  <label for="edgeSlide">屏幕扣边内收 <small>相对 B 档</small></label>
+  <div class="cornerAmount"><input id="edgeValue" aria-label="扣边额外内收，毫米" type="number" step="0.01" min="0" max="0.59" inputmode="decimal"> mm</div>
+ </div>
+ <input id="edgeSlide" type="range" min="0" max="0.59" step="0.01" aria-describedby="cornerRead fitdesc">
+ <div class="cornerRow" id="cornerRead"><b id="cornerMode"></b><span id="cornerLip"></span></div>
+</div><p class="hint" id="fitdesc"></p></div>
 <div class="between"><b>镜头框上沿</b><div class="seg" id="rimfit"></div></div>
 <p class="hint" id="rimdesc"></p><div id="tune">
 <div class="between"><b>尺寸微调 · mm</b><button class="link" id="resetDims">恢复本款参数及孔位</button></div>
@@ -159,7 +203,7 @@ atlas.CurveFrame=atlas.petg;atlas.CurveShade=atlas.petgShade;
 const materials=['PETG','TPU 95A'],heights=[24,30,36,48,26,28,32,34,38,40,42,44,46],filecolors={3:'Sky',8:'Black',9:'White',12:'Orange'};
 const imgs={},ctx=$('view').getContext('2d'),tmp=document.createElement('canvas');tmp.width=690;tmp.height=1275;const brush=tmp.getContext('2d');
 const reference={"holes":[[37.5,7,24.6,6],[15.5,7,16.1,6],[43.2,7,18.6,6],[-6.5,7,4,4],[-17.2,7,17.9,4],[0,6.76,12.6,7.6],[10,7,3,3]],"slots":[60,0,0,60]},savedHoles=reference.holes;
-let state={wall:1.4,lip:1.3,back:2.2,added:[],gap:4,slots:reference.slots.slice(),holes:structuredClone(savedHoles),seat:1,id:8,fit:2,top:2,mat:[0,0],height:heights.indexOf(30),colors:designs.map(d=>[...d[2].slice(2)]),outer:[8,5]},pinned=null;
+let state={wall:1.4,lip:1.3,back:2.2,added:[],gap:4,slots:reference.slots.slice(),holes:structuredClone(savedHoles),seat:1,id:8,fit:2,corners:null,focusCorner:0,splitFit:false,linkFit:true,top:2,mat:[0,0],height:heights.indexOf(30),colors:designs.map(d=>[...d[2].slice(2)]),outer:[8,5]},pinned=null;
 const actual=(s=state)=>[...s.outer.map((c,i)=>s.mat[i]?8:c),...s.colors[s.id]];
 const desc=s=>['防护包边','镜头框',s.id<4?['透色背板','行李牌','中置色条','开窗内圈'][s.id]:s.id<8?'专用嵌件':'背板底色',...designs[s.id][3]];
 function group(id,items,act,style=false){
@@ -173,16 +217,100 @@ group('models',designs.map((d,i)=>'<img alt="" src="'+thumbs[i]+'"><span>'+d[0]+
 ['fm','rm'].forEach((id,p)=>group(id,materials,i=>{if(p===0)switchMaterial(i);else state.mat[1]=i}));
 const level=s=>s.fit;
 function shellKey(s){
- const n=bodyKey(s).slice(0,-5),k=['Base','A','B'][s.fit];
+ const n=bodyKey(s).slice(0,-5),k=['Base','A','B'][Math.min(2,s.fit)];
  if(s.seat)return n+'_'+k+(s.top===2?'_Pair_':'_Old_')+(s.seat===2?'P':'S');
  if(s.top===2)return n+'_'+k+'_Pair';
  if(!s.fit)return bodyKey(s);
  return n==='Curve'?'Corner'+k:n+'_'+k+'_Old';
 }
 const maskName=s=>['rim','rim1','rim2'][s.top];
-const fitname=s=>['原版','A 轻收','B 加收'][level(s)]+['',' · 短缝 S',' · 补偿 P'][s.seat];
+const fitLabels=['原版','A 轻收','B 加收','C 紧扣','D 强扣'];
+// Integer hundredths of a millimeter keep preset and custom keys stable.
+const mmCorner=n=>(n/100).toFixed(2);
+function cornerPairs(s){
+ if(s.fit===5)return s.corners;
+ const w=[0,0,0,14,23][s.fit];
+ return Array.from({length:4},()=>[w,cornerLipSteps(w)])
+}
+const sameCorners=a=>a.every(([w,l])=>w===a[0][0]&&l===a[0][1]);
+const extraSteps=s=>cornerPairs(s)[s.focusCorner][0];
+function cornerTag(s){
+ const a=cornerPairs(s),[w,l]=a[0];
+ if(!sameCorners(a))return 'Corner4_'+a.map(([x,y])=>x+'x'+y).join('-');
+ return 'CornerPlus'+mmCorner(w)+'mm'+(l===cornerLipSteps(w)?'':'_Lip'+mmCorner(l)+'mm')
+}
+function cornerSummary(s){
+ const a=cornerPairs(s);
+ return sameCorners(a)?'自定 +'+a[0].map(mmCorner).join('/')+' mm':'逐角 '+a.map(v=>v.join('/')).join(' ')+' ×0.01 mm'
+}
+const fitname=s=>(s.fit===5?cornerSummary(s):fitLabels[level(s)])+['',' · 短缝 S',' · 补偿 P'][s.seat];
 group('seat',['原版','短缝 S','补偿 P'],i=>state.seat=i);
-group('fit',['原版','A 轻收','B 加收'],i=>state.fit=i);
+group('fit',fitLabels,i=>{Object.assign(state,{fit:i,corners:null,splitFit:false,focusCorner:0,linkFit:true})});
+function applyPairs(a){
+ const [w,l]=a[0];
+ state.fit=sameCorners(a)&&l===cornerLipSteps(w)?({0:2,14:3,23:4}[w]??5):5;
+ state.corners=state.fit===5?a:null;
+ render()
+}
+function setCorner(value,axis=0){
+ const n=Math.round(Number(value)*100);
+ if(!Number.isFinite(n)||n<0||n>(axis?59:50))return;
+ applyPairs(cornerPairs(state).map(([w,l],i)=>{
+  if(state.splitFit&&state.focusCorner!==i)return [w,l];
+  return axis?[w,n]:[n,state.linkFit?cornerLipSteps(n):l]
+ }))
+}
+group('cornerTargets',['左上','右上','左下','右下'],i=>state.focusCorner=i);
+$('separateCorners').onchange=e=>{
+ state.splitFit=e.target.checked;
+ if(state.splitFit||state.fit<2){render();return}
+ const active=cornerPairs(state)[state.focusCorner];
+ state.focusCorner=0;
+ applyPairs(Array.from({length:4},()=>active.slice()))
+};
+$('linkEdge').onchange=e=>{
+ state.linkFit=e.target.checked;
+ if(!state.linkFit||state.fit<2){render();return}
+ applyPairs(cornerPairs(state).map(([w])=>[w,cornerLipSteps(w)]))
+};
+const cornerControls=['corner','edge'].map((prefix,axis)=>{
+ const range=$(prefix+'Slide'),box=$(prefix+'Value');
+ range.oninput=()=>setCorner(range.value,axis);
+ box.oninput=()=>{if(box.value!==''&&box.validity.valid)setCorner(box.value,axis)};
+ box.onchange=()=>{if(box.value!=='')setCorner(Math.min(+box.max,Math.max(0,box.valueAsNumber)),axis)};
+ box.onblur=()=>{box.value=state.fit<2?'':mmCorner(cornerPairs(state)[state.focusCorner][axis])};
+ box.onkeydown=e=>{if(e.key==='Enter')box.blur()};
+ return {range,box}
+});
+function updateCorner(s){
+ const a=cornerPairs(s),legacy=s.fit<2,focus=s.focusCorner;
+ const name=s.fit===5?'自定义':fitLabels[s.fit],tight=a.some(([w,l])=>w>23||l>32);
+ $('separateCorners').checked=s.splitFit;
+ $('linkEdge').checked=s.linkFit;
+ $('cornerTargets').hidden=!s.splitFit;
+ $('whichCorner').textContent=s.splitFit?slotLabels[focus]:'四角';
+ select('cornerTargets',focus);
+ [...$('cornerTargets').children].forEach((b,i)=>{
+  b.innerHTML=slotLabels[i]+'<span>'+(legacy?'—':a[i].map(mmCorner).join('/'))+'</span>'
+ });
+ cornerControls.forEach(({box,range},axis)=>{
+  const v=mmCorner(a[focus][axis]);
+  range.value=v;
+  range.setAttribute('aria-valuetext',legacy?name+'，调整后改用 B 档基准':v+' 毫米');
+  box.disabled=range.disabled=axis===1&&s.linkFit;
+  if(document.activeElement!==box)box.value=legacy?'':v;
+  box.placeholder='—'
+ });
+ $('cornerMode').textContent=name+(tight?' · 超过 D 档':'');
+ $('cornerRead').dataset.tight=tight;
+ $('cornerLip').textContent=legacy?'调整后改用 B 档基准':'侧壁 / 扣边　+'+a[focus].map(mmCorner).join(' / +')+' mm';
+ $('fitdesc').textContent=(legacy?['保持原版四角内弧和缝宽。','圆角侧壁内收 0.12 mm，屏幕侧内收 0.20 mm。'][s.fit]:
+ tight?'超过 D 档，先试打包边，遇阻请勿硬压。':
+ s.fit===2?'圆角侧壁内收 0.20 mm，屏幕侧内收 0.30 mm。握持段内收另调。':
+ '以 B 档为基准，步进 0.01 mm。只需重打第 1 盘。')+
+ (s.splitFit?' 关闭逐角调节将把当前角的值应用到四角。':'')+
+ (!s.linkFit?' 重新联动将按各角侧壁值重算扣边。':'')
+}
 group('rimfit',['原版','仅内沿','同步 1 mm'],i=>state.top=i);
 group('heights',heights.slice(0,4).map(x=>x/10+' mm'),i=>state.height=i);
 for(let i=0;i<5;i++){
@@ -213,7 +341,7 @@ function render(){
  select('seat',s.seat);
  $('seatdesc').textContent=['原缝高。镜头框上下共 0.40 mm，背板或嵌件单边 0.08 mm。','四缝各缩短 2 mm，镜头框上下共 0.20 mm。背板或嵌件单边 0.04 mm。实测可滑动约 0.4 mm 时可试 P。','四缝各缩短 2 mm，镜头框上下共 0.20 mm。背板或嵌件加四个定位凸点，单点名义过盈 0.06 mm。先空壳试装，过紧请选 S。'][s.seat]+' 同款同接口只换第 1 盘。';
  select('fit',level(s));select('rimfit',s.top);
- $('fitdesc').textContent=['保持原版四角内弧和缝宽。','圆角侧壁内收 0.12 mm，屏幕侧内收 0.20 mm。','圆角侧壁内收 0.20 mm，屏幕侧内收 0.30 mm。握持段内收另调。'][level(s)];
+ updateCorner(s);
  $('rimdesc').textContent=['原壳开口与原版镜头框。','沿用旧壳开口，只有镜头框内沿内收 1 mm。','壳体开口与镜头框上沿同步内收 1 mm。已用同步版可沿用原镜头框。旧接口改同步版需更换第 1、3 盘。'][s.top];
  select('models',s.id);
  const list=$('models'),btn=list.children[s.id];
@@ -326,7 +454,7 @@ async function project(s,only=false){
   files['Metadata/plate_'+num+'_small.png']=thumb(p,k,128);
   sequence['plate_'+num]={nozzle_sequence:[],optimal_assignment:[],sequence:[]}
  });
- const title='X2D_'+(only?'Frame_':'')+(s.grip&&s.id>=8?profiles[s.grip][1]+'_':'')+['','SeatS_','SeatP_'][s.seat]+['Base','CornerA','CornerB'][level(s)]+['_Top0_','_Top1_','_Sync1_'][s.top]+p.d[1]+'_'+p.h+(s.seat?'_G'+s.gap:'')+tagCode(s)+'_'+p.c.map((v,i)=>s.mat[i]?'TPU':String(v+1).padStart(2,'0')).join('-');
+ const title='X2D_'+(only?'Frame_':'')+(s.grip&&s.id>=8?profiles[s.grip][1]+'_':'')+['','SeatS_','SeatP_'][s.seat]+(s.fit===5?cornerTag(s):['Base','CornerA','CornerB','CornerC','CornerD'][level(s)])+['_Top0_','_Top1_','_Sync1_'][s.top]+p.d[1]+'_'+p.h+(s.seat?'_G'+s.gap:'')+tagCode(s)+'_'+p.c.map((v,i)=>s.mat[i]?'TPU':String(v+1).padStart(2,'0')).join('-');
  const now=new Date().toISOString().slice(0,10);
  files['3D/3dmodel.model']=stock.header.replaceAll('2026-12-14',now).replace('name="Title"></metadata>','name="Title">'+title+'</metadata>')+'<resources>'+objects+'</resources><build p:UUID="2c7c17d8-22b5-4d84-8835-1976022ea369">'+build+'</build></model>';
  files['3D/_rels/3dmodel.model.rels']=xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+links+'</Relationships>';
@@ -343,7 +471,7 @@ $('frameOnly').onclick=$('export3mf').onclick=async ev=>{
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),120000);
   status.textContent='已生成 '+filename+'，请查看浏览器下载。';
- }catch(e){status.textContent='导出失败，请用 Chrome 或 Edge 重新打开。';console.error(e)}
+ }catch(e){status.textContent=e.message?.includes('四角')?e.message:'导出失败，请用 Chrome 或 Edge 重新打开。';console.error(e)}
  finally{button.disabled=false}
 };
 
@@ -662,7 +790,7 @@ const edits=s=>s.grip||s.inset||s.added.length||s.wall!==1.4||s.lip!==1.3||s.bac
 const tagCode=s=>(s.id>=8&&s.inset?'_I'+Math.round(s.inset*100):'')+'_W'+Math.round(100*s.wall)+'_B'+Math.round(100*s.back)+'_R'+Math.round(100*s.lip)+(s.added.length?'_A'+checksum(enc.encode(JSON.stringify(s.added))).toString(16):'')+(edits(s)?'_L'+slotList(s).join('-')+(s.holes.some(Boolean)?'_H'+checksum(enc.encode(JSON.stringify(s.holes))).toString(16):''):'');
 function frameID(s){
  const key=shellKey(s),g=s.seat?s.gap:40;
- return key+(edits(s)||s.seat&&g!==20?'@'+JSON.stringify([g,s.fit,s.seat,slotList(s),s.holes,s.wall,s.lip,s.added,s.id>=8?s.grip:0,s.id>=8?s.inset:0]):'')
+ return key+(s.fit>2||edits(s)||s.seat&&g!==20?'@'+JSON.stringify([g,s.fit,s.seat,slotList(s),s.holes,s.wall,s.lip,s.added,s.id>=8?s.grip:0,s.id>=8?s.inset:0,cornerPairs(s)]):'')
 }
 function bevel(axis,u,z,width,h,r,deep=false,range=null){
  if(deep&&Math.abs(width-h)<.0001&&r>=h/2-.0001){
@@ -692,7 +820,7 @@ function bevel(axis,u,z,width,h,r,deep=false,range=null){
  for(let i=0;i<n;i++){let j=(i+1)%n;F.push(i,j,n+j,i,n+j,n+i)}
  return [V,F]
 }
-let engine=null,prevCAD=null;
+let engine=null,prevCAD=null,cornerBase=null;
 async function rebuild(m,source,T,opt){
  if(!engine)engine=Module({wasmBinary:decode64(wasmData)}).then(e=>{e.setup();return e});
  const e=await engine,M=e.Manifold,used=[];
@@ -769,9 +897,83 @@ async function modelData(id){
   return '<vertex x="'+a+'" y="'+(+b+dy).toFixed(9)+'" z="'+(+c+dz).toFixed(9)+'"'
  });
  if(frame&&(opt[3].some(x=>x!==(opt[2]?78:98))||opt[4].some(Boolean)||opt[5]!==1.4||opt[6]!==1.3||opt[7].length||opt[8]||opt[9])){
-  const result=await rebuild(m,text,T,opt);prevCAD={id,result};return result
+  // The B mesh is shared by all slider positions. Never deform a previous result.
+  const baseKey=key+'@'+JSON.stringify([opt[0],Math.min(2,opt[1]),...opt.slice(2,10)]);
+  const base=cornerBase?.key===baseKey?cornerBase.model:await rebuild(m,text,T,opt);
+  cornerBase={key:baseKey,model:base};
+  const result=opt[1]>2?{...base,mesh:enc.encode(cornerTrial(new TextDecoder().decode(base.mesh),opt[10]))}:base;
+  prevCAD={id,result};return result
  }
+ if(frame&&opt[1]>2)return {...m,mesh:enc.encode(cornerTrial(text,opt[10]))};
  return {...m,mesh:enc.encode(text)}
+}
+
+// Interpolate B/C/D in integer hundredths. Beyond D keep the 0.09 mm lip offset.
+function cornerLipSteps(n){
+ return n<=14?Math.round(20*n/14):n<=23?20+Math.round((n-14)*12/9):n+9;
+}
+function cornerTrial(xml,pairs){
+if(pairs.length!==4||pairs.some(([w,l])=>!Number.isInteger(w)||w<0||w>50||!Number.isInteger(l)||l<0||l>59))throw Error('四角内收量超出范围');
+// Printed +X is left in the rear view, +Y points to the camera.
+const indexOfCorner=(x,y)=>+(x<0)+2*(y<0);
+const vr=/<vertex\s+x="([^"]+)"\s+y="([^"]+)"\s+z="([^"]+)"\s*\/>/g,tr=/<triangle\s+v1="(\d+)"\s+v2="(\d+)"\s+v3="(\d+)"/g;
+let get=s=>Array.from(s.matchAll(vr),m=>m.slice(1).map(Number)),V=get(xml),T=Array.from(xml.matchAll(tr),m=>m.slice(1).map(Number));
+let bounds=V[0].map((_,i)=>[V.reduce((n,v)=>Math.min(n,v[i]),Infinity),V.reduce((n,v)=>Math.max(n,v[i]),-Infinity)]);
+let [cx,cy,cz]=bounds.map(([a,b])=>(a+b)/2),z0=bounds[2][0],height=bounds[2][1]-z0;
+const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x),sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+
+let out=xml.replace(vr,(m,X,Y,Z)=>{
+let x=X-cx,y=Y-cy,h=Z-z0,u=Math.abs(x)-23.2,v=Math.abs(y)-64.2,r=Math.hypot(u,v);
+if(u<=0||v<=0||r<7||h<=3.4)return m;
+// Keep the long triangles at slot ends and straight walls fixed. Taper from
+// 30 to 60 degrees around the corner, reaching full travel near its bisector.
+const arc=smooth((Math.min(u,v)/r-.50)/.18);
+let weight=arc*smooth((r-7)/3)*smooth((h-3.4)/2.3);
+const [wall,lip]=pairs[indexOfCorner(x,y)].map(n=>n/100);
+let shift=weight*(wall+(lip-wall)*smooth((h-height+2.7)/1.65));
+if(shift<.00001)return m;
+
+return '<vertex x="'+(+X-Math.sign(x)*shift*u/r).toFixed(7)+'" y="'+(+Y-Math.sign(y)*shift*v/r).toFixed(7)+'" z="'+Z+'"/>';
+});
+let W=get(out),normal=(a,[i,j,k])=>cross(sub(a[j],a[i]),sub(a[k],a[i])),bad=0;
+// Only revisit faces touching a moved vertex. Preserve baseline degenerate faces.
+const candidates=T.filter(f=>f.some(k=>W[k][0]!==V[k][0]||W[k][1]!==V[k][1]));
+let trouble=(f)=>{let n=normal(V,f),q=normal(W,f);return dot(n,q)<.45*dot(n,n)};
+let origZero=T.filter(f=>{let n=normal(V,f);return !dot(n,n)});
+for(let f of origZero)for(let k of f)W[k]=V[k];
+
+for(let pass=0;pass<180;pass++){
+let active=candidates.filter(trouble);
+if(!active.length)break;
+for(let f of active){
+let n=normal(V,f),q=normal(W,f),delta=.67*dot(n,n)-dot(n,q);
+if(delta<=0)continue;
+let g=f.map((idx,k)=>{
+let a=W[f[(k+1)%3]],b=W[f[(k+2)%3]],dir=cross(sub(a,b),n);
+if(W[idx][0]===V[idx][0]&&W[idx][1]===V[idx][1])return [0,0,0];
+return [dir[0],dir[1],0]});
+let den=g.reduce((s,v)=>s+dot(v,v),0);if(!den)continue;
+for(let k=0;k<3;k++)for(let j=0;j<2;j++)W[f[k]][j]+=delta*g[k][j]/den;
+}
+}
+for(let pass=0;pass<100;pass++){
+let active=candidates.filter(trouble);if(!active.length)break;
+let ids=new Set(active.flat());
+for(let idx of ids)W[idx]=V[idx];
+}
+let i=0;
+out=xml.replace(vr,(m,X,Y,Z)=>{let k=i++;if(W[k]===V[k]||(W[k][0]===V[k][0]&&W[k][1]===V[k][1]))return m;return '<vertex x="'+W[k][0].toFixed(10)+'" y="'+W[k][1].toFixed(10)+'" z="'+Z+'"/>'});
+W=get(out);
+for(let f of T){let n=normal(V,f),q=normal(W,f);if(dot(n,q)<=0||dot(q,q)<.04*dot(n,n)){if(dot(n,n)===0&&dot(q,q)===0&&f.every(i=>V[i].every((x,k)=>W[i][k]===x)))continue;bad++}}
+
+const peaks=[0,0,0,0],limits=pairs.map(a=>Math.max(...a)/100);
+for(let i=0;i<W.length;i++){
+ const [x,y]=V[i],k=indexOfCorner(x-cx,y-cy);
+ peaks[k]=Math.max(peaks[k],Math.hypot(W[i][0]-x,W[i][1]-y))
+}
+if(bad||W.length!==V.length||peaks.some((a,k)=>!Number.isFinite(a)||a<limits[k]*.7||a>limits[k]+.04))
+ throw Error('该组合的四角网格异常，请调整开孔或切回 B 档');
+return out;
 }
 
 let picked=0,currentSlot=2;
@@ -954,7 +1156,7 @@ function switchMaterial(index){
 function softPreset(i,reset=false){
  const a=profiles[i],id=i?26:8;
  if(!reset){state.id=id;last[2]=id;state.outer=[8,a[5]];state.colors[id]=i?[a[6]]:designs[id][2].slice(2)}
- Object.assign(state,{grip:i,wall:a[2],lip:a[3],inset:a[4],seat:1,fit:2,top:2,back:2.2,height:heights.indexOf(30),gap:4,slots:i?[0,0,0,0]:reference.slots.slice(),mat:[i?1:0,0]});
+ Object.assign(state,{grip:i,wall:a[2],lip:a[3],inset:a[4],seat:1,fit:2,corners:null,focusCorner:0,splitFit:false,linkFit:true,top:2,back:2.2,height:heights.indexOf(30),gap:4,slots:i?[0,0,0,0]:reference.slots.slice(),mat:[i?1:0,0]});
  if(reset){state.added=[];state.holes=structuredClone(savedHoles);picked=0;options()}
 }
 group('materialTabs',['PETG','TPU 95A'],switchMaterial);
@@ -1276,6 +1478,11 @@ function dimensions(calls,scale,W,H,factor){
  if(visible[0]&&h>245)mark(0,[35.4,39,-10.86347],[35.4,39,-lipZ(s)],'唇高约 '+s.lip.toFixed(1),navy,1);
  const d=(s.seat?s.gap:40)/100;
  mark(0,[0,23.1,-1.8],[0,23.1-d/2,-1.8],'上下总隙 '+d.toFixed(2),navy,1);
+ if(s.fit>2){
+  const i=s.focusCorner,x=i%2?1:-1,y=i<2?1:-1;
+  const [wall,lip]=cornerPairs(s)[i],z=-lipZ(s)+1.1,dr=lip/100/Math.SQRT2;
+  mark(0,[32*x,73*y,z],[(32-dr)*x,(73-dr)*y,z],slotLabels[i]+' +'+mmCorner(wall)+'/'+mmCorner(lip),cyan,i%2);
+ }
  const slot=currentSlot,z=slotList(s)[slot]/10,x=(slot%2?1:-1)*((slot===2?29:27.55)-(s.fit?.7:1)),y=slot<2?75.9:-75.9;
  mark(0,[x,y,-lipZ(s)],[x,y,z-lipZ(s)],slotLabels[slot]+(z?'缝 '+z.toFixed(1):' 已封闭'),cyan,1);
  if($('portEdit').open&&!p){
@@ -1577,7 +1784,7 @@ async function sync(s){
   viewer.dataset.bounds=JSON.stringify(layers.map(e=>e.geo.lo.concat(e.geo.hi)));
   $('stageStatus').hidden=true;wake()
  }catch(err){
-  console.error(err);$('stageStatus').textContent='三维载入失败，请用新版 Chrome 或 Edge 打开。可切换到平面配色。';$('stageStatus').hidden=false
+  if(job!==loading)return;console.error(err);$('stageStatus').textContent=err.message?.includes('四角')?err.message:'三维载入失败，请用新版 Chrome 或 Edge 打开。可切换到平面配色。';$('stageStatus').hidden=false
  }
 }
 return {sync,refresh:wake,inspect:i=>{mode(true);play=0;p=0;innerPrevious=null;visible.fill(true);solo=-1;partsUI();progress();preset(i);wake()},comparison:pin=>{if(pin)mode(false)}};

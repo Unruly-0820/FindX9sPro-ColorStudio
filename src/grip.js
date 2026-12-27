@@ -16,7 +16,7 @@ function switchMaterial(index){
 function softPreset(i,reset=false){
  const a=profiles[i],id=i?26:8;
  if(!reset){state.id=id;last[2]=id;state.outer=[8,a[5]];state.colors[id]=i?[a[6]]:designs[id][2].slice(2)}
- Object.assign(state,{grip:i,wall:a[2],lip:a[3],inset:a[4],seat:1,fit:2,top:2,back:2.2,height:heights.indexOf(30),gap:4,slots:i?[0,0,0,0]:reference.slots.slice(),mat:[i?1:0,0]});
+ Object.assign(state,{grip:i,wall:a[2],lip:a[3],inset:a[4],seat:1,fit:2,corners:null,focusCorner:0,splitFit:false,linkFit:true,top:2,back:2.2,height:heights.indexOf(30),gap:4,slots:i?[0,0,0,0]:reference.slots.slice(),mat:[i?1:0,0]});
  if(reset){state.added=[];state.holes=structuredClone(savedHoles);picked=0;options()}
 }
 group('materialTabs',['PETG','TPU 95A'],switchMaterial);

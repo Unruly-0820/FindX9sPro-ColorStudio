@@ -10,7 +10,7 @@ const edits=s=>s.grip||s.inset||s.added.length||s.wall!==1.4||s.lip!==1.3||s.bac
 const tagCode=s=>(s.id>=8&&s.inset?'_I'+Math.round(s.inset*100):'')+'_W'+Math.round(100*s.wall)+'_B'+Math.round(100*s.back)+'_R'+Math.round(100*s.lip)+(s.added.length?'_A'+checksum(enc.encode(JSON.stringify(s.added))).toString(16):'')+(edits(s)?'_L'+slotList(s).join('-')+(s.holes.some(Boolean)?'_H'+checksum(enc.encode(JSON.stringify(s.holes))).toString(16):''):'');
 function frameID(s){
  const key=shellKey(s),g=s.seat?s.gap:40;
- return key+(edits(s)||s.seat&&g!==20?'@'+JSON.stringify([g,s.fit,s.seat,slotList(s),s.holes,s.wall,s.lip,s.added,s.id>=8?s.grip:0,s.id>=8?s.inset:0]):'')
+ return key+(s.fit>2||edits(s)||s.seat&&g!==20?'@'+JSON.stringify([g,s.fit,s.seat,slotList(s),s.holes,s.wall,s.lip,s.added,s.id>=8?s.grip:0,s.id>=8?s.inset:0,cornerPairs(s)]):'')
 }
 function bevel(axis,u,z,width,h,r,deep=false,range=null){
  if(deep&&Math.abs(width-h)<.0001&&r>=h/2-.0001){
@@ -40,7 +40,7 @@ function bevel(axis,u,z,width,h,r,deep=false,range=null){
  for(let i=0;i<n;i++){let j=(i+1)%n;F.push(i,j,n+j,i,n+j,n+i)}
  return [V,F]
 }
-let engine=null,prevCAD=null;
+let engine=null,prevCAD=null,cornerBase=null;
 async function rebuild(m,source,T,opt){
  if(!engine)engine=Module({wasmBinary:decode64(wasmData)}).then(e=>{e.setup();return e});
  const e=await engine,M=e.Manifold,used=[];
@@ -117,7 +117,81 @@ async function modelData(id){
   return '<vertex x="'+a+'" y="'+(+b+dy).toFixed(9)+'" z="'+(+c+dz).toFixed(9)+'"'
  });
  if(frame&&(opt[3].some(x=>x!==(opt[2]?78:98))||opt[4].some(Boolean)||opt[5]!==1.4||opt[6]!==1.3||opt[7].length||opt[8]||opt[9])){
-  const result=await rebuild(m,text,T,opt);prevCAD={id,result};return result
+  // The B mesh is shared by all slider positions. Never deform a previous result.
+  const baseKey=key+'@'+JSON.stringify([opt[0],Math.min(2,opt[1]),...opt.slice(2,10)]);
+  const base=cornerBase?.key===baseKey?cornerBase.model:await rebuild(m,text,T,opt);
+  cornerBase={key:baseKey,model:base};
+  const result=opt[1]>2?{...base,mesh:enc.encode(cornerTrial(new TextDecoder().decode(base.mesh),opt[10]))}:base;
+  prevCAD={id,result};return result
  }
+ if(frame&&opt[1]>2)return {...m,mesh:enc.encode(cornerTrial(text,opt[10]))};
  return {...m,mesh:enc.encode(text)}
+}
+
+// Interpolate B/C/D in integer hundredths. Beyond D keep the 0.09 mm lip offset.
+function cornerLipSteps(n){
+ return n<=14?Math.round(20*n/14):n<=23?20+Math.round((n-14)*12/9):n+9;
+}
+function cornerTrial(xml,pairs){
+if(pairs.length!==4||pairs.some(([w,l])=>!Number.isInteger(w)||w<0||w>50||!Number.isInteger(l)||l<0||l>59))throw Error('四角内收量超出范围');
+// Printed +X is left in the rear view, +Y points to the camera.
+const indexOfCorner=(x,y)=>+(x<0)+2*(y<0);
+const vr=/<vertex\s+x="([^"]+)"\s+y="([^"]+)"\s+z="([^"]+)"\s*\/>/g,tr=/<triangle\s+v1="(\d+)"\s+v2="(\d+)"\s+v3="(\d+)"/g;
+let get=s=>Array.from(s.matchAll(vr),m=>m.slice(1).map(Number)),V=get(xml),T=Array.from(xml.matchAll(tr),m=>m.slice(1).map(Number));
+let bounds=V[0].map((_,i)=>[V.reduce((n,v)=>Math.min(n,v[i]),Infinity),V.reduce((n,v)=>Math.max(n,v[i]),-Infinity)]);
+let [cx,cy,cz]=bounds.map(([a,b])=>(a+b)/2),z0=bounds[2][0],height=bounds[2][1]-z0;
+const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x),sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+
+let out=xml.replace(vr,(m,X,Y,Z)=>{
+let x=X-cx,y=Y-cy,h=Z-z0,u=Math.abs(x)-23.2,v=Math.abs(y)-64.2,r=Math.hypot(u,v);
+if(u<=0||v<=0||r<7||h<=3.4)return m;
+// Keep the long triangles at slot ends and straight walls fixed. Taper from
+// 30 to 60 degrees around the corner, reaching full travel near its bisector.
+const arc=smooth((Math.min(u,v)/r-.50)/.18);
+let weight=arc*smooth((r-7)/3)*smooth((h-3.4)/2.3);
+const [wall,lip]=pairs[indexOfCorner(x,y)].map(n=>n/100);
+let shift=weight*(wall+(lip-wall)*smooth((h-height+2.7)/1.65));
+if(shift<.00001)return m;
+
+return '<vertex x="'+(+X-Math.sign(x)*shift*u/r).toFixed(7)+'" y="'+(+Y-Math.sign(y)*shift*v/r).toFixed(7)+'" z="'+Z+'"/>';
+});
+let W=get(out),normal=(a,[i,j,k])=>cross(sub(a[j],a[i]),sub(a[k],a[i])),bad=0;
+// Only revisit faces touching a moved vertex. Preserve baseline degenerate faces.
+const candidates=T.filter(f=>f.some(k=>W[k][0]!==V[k][0]||W[k][1]!==V[k][1]));
+let trouble=(f)=>{let n=normal(V,f),q=normal(W,f);return dot(n,q)<.45*dot(n,n)};
+let origZero=T.filter(f=>{let n=normal(V,f);return !dot(n,n)});
+for(let f of origZero)for(let k of f)W[k]=V[k];
+
+for(let pass=0;pass<180;pass++){
+let active=candidates.filter(trouble);
+if(!active.length)break;
+for(let f of active){
+let n=normal(V,f),q=normal(W,f),delta=.67*dot(n,n)-dot(n,q);
+if(delta<=0)continue;
+let g=f.map((idx,k)=>{
+let a=W[f[(k+1)%3]],b=W[f[(k+2)%3]],dir=cross(sub(a,b),n);
+if(W[idx][0]===V[idx][0]&&W[idx][1]===V[idx][1])return [0,0,0];
+return [dir[0],dir[1],0]});
+let den=g.reduce((s,v)=>s+dot(v,v),0);if(!den)continue;
+for(let k=0;k<3;k++)for(let j=0;j<2;j++)W[f[k]][j]+=delta*g[k][j]/den;
+}
+}
+for(let pass=0;pass<100;pass++){
+let active=candidates.filter(trouble);if(!active.length)break;
+let ids=new Set(active.flat());
+for(let idx of ids)W[idx]=V[idx];
+}
+let i=0;
+out=xml.replace(vr,(m,X,Y,Z)=>{let k=i++;if(W[k]===V[k]||(W[k][0]===V[k][0]&&W[k][1]===V[k][1]))return m;return '<vertex x="'+W[k][0].toFixed(10)+'" y="'+W[k][1].toFixed(10)+'" z="'+Z+'"/>'});
+W=get(out);
+for(let f of T){let n=normal(V,f),q=normal(W,f);if(dot(n,q)<=0||dot(q,q)<.04*dot(n,n)){if(dot(n,n)===0&&dot(q,q)===0&&f.every(i=>V[i].every((x,k)=>W[i][k]===x)))continue;bad++}}
+
+const peaks=[0,0,0,0],limits=pairs.map(a=>Math.max(...a)/100);
+for(let i=0;i<W.length;i++){
+ const [x,y]=V[i],k=indexOfCorner(x-cx,y-cy);
+ peaks[k]=Math.max(peaks[k],Math.hypot(W[i][0]-x,W[i][1]-y))
+}
+if(bad||W.length!==V.length||peaks.some((a,k)=>!Number.isFinite(a)||a<limits[k]*.7||a>limits[k]+.04))
+ throw Error('该组合的四角网格异常，请调整开孔或切回 B 档');
+return out;
 }

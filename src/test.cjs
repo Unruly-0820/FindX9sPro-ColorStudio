@@ -21,6 +21,46 @@ const dir=path.resolve(__dirname,'../qa')+'/';fs.mkdirSync(dir,{recursive:true})
  const snapshot=()=>p.evaluate(()=>JSON.stringify(state));
  const originalTPU=await snapshot();await choose('fm',0);await ready();const originalPETG=await snapshot();
  await down('export3mf','PETG.3mf');
+
+ // Check the live preview and keep the same baseline for each corner export.
+ const checkCorners=async pairs=>{
+  await ready();
+  assert.deepEqual(await p.evaluate(()=>cornerPairs(state)),pairs);
+ };
+ const uniform=async(w,l)=>checkCorners(Array(4).fill([w,l]));
+ const setAmount=async(id,value)=>{
+  const box=p.locator('#'+id);
+  await box.fill(value);await box.blur();await ready();
+ };
+ await uniform(0,0);
+ await choose('fit',3);await uniform(14,20);await down('export3mf','C.3mf');
+ await choose('fit',4);await uniform(23,32);await down('frameOnly','D.3mf');
+ await setAmount('cornerValue','0.18');await uniform(18,25);
+ assert.equal(await p.inputValue('#edgeValue'),'0.25');
+ await down('frameOnly','linked.3mf');
+ await choose('fit',2);await uniform(0,0);
+ await click('separateCorners');await choose('cornerTargets',1);
+ await setAmount('cornerValue','0.18');await click('linkEdge');await setAmount('edgeValue','0.21');
+ const one=[[0,0],[18,21],[0,0],[0,0]];
+ await checkCorners(one);
+ await down('frameOnly','singleFrame.3mf');await down('export3mf','single.3mf');
+ await p.locator('#scene').press('ArrowLeft');await wait();await choose('views',4);await wait();
+ await click('explode');assert.equal(await p.inputValue('#pull'),'1000');
+ await click('explode');await choose('views',0);await wait(650);
+ await p.locator('#surface').screenshot({path:dir+'labels.png'});
+ await choose('materialTabs',1);await uniform(0,0);
+ await choose('fit',4);await uniform(23,32);await down('export3mf','WaveD.3mf');
+ await choose('materialTabs',0);await checkCorners(one);
+ assert.equal(await p.isChecked('#linkEdge'),false);
+ await click('linkEdge');await checkCorners([[0,0],[18,25],[0,0],[0,0]]);
+ await click('separateCorners');await uniform(18,25);
+ await p.locator('#cornerSlide').press('End');await uniform(50,59);
+ assert.match(await p.innerText('#fitdesc'),/超过 D/);await down('frameOnly','max.3mf');
+ await p.locator('#cornerSlide').press('Home');await uniform(0,0);
+ await click('resetDims');await uniform(0,0);
+ await choose('materialTabs',1);await uniform(23,32);await click('resetDims');await uniform(0,0);
+ await choose('materialTabs',0);await ready();assert.equal(await snapshot(),originalPETG);
+
  await p.locator('#wall').fill('1.75');await click('sb0');await ready();const changedPETG=await snapshot();
  await choose('materialTabs',1);await ready();assert.equal(await snapshot(),originalTPU);
  await p.locator('#wall').fill('2.5');await choose('rm',1);await ready();const changedTPU=await snapshot();await down('export3mf','TwoTPU.3mf');

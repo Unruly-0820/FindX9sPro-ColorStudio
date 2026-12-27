@@ -76,7 +76,7 @@ function project(s){
   files['Metadata/plate_'+num+'_small.png']=thumb(p,k,128);
   sequence['plate_'+num]={nozzle_sequence:[],optimal_assignment:[],sequence:[]}
  });
- const title='X2D_'+['Base','CornerA','CornerB'][level(s)]+['_Top0_','_Top1_','_Sync1_'][s.top]+p.d[1]+'_'+p.h+'_'+p.c.map((v,i)=>s.mat[i]?'TPU':String(v+1).padStart(2,'0')).join('-');
+ const title='X2D_'+(s.fit===5?cornerTag(s):['Base','CornerA','CornerB','CornerC','CornerD'][level(s)])+['_Top0_','_Top1_','_Sync1_'][s.top]+p.d[1]+'_'+p.h+'_'+p.c.map((v,i)=>s.mat[i]?'TPU':String(v+1).padStart(2,'0')).join('-');
  const now=new Date().toISOString().slice(0,10);
  files['3D/3dmodel.model']=stock.header.replaceAll('2026-12-14',now).replace('name="Title"></metadata>','name="Title">'+title+'</metadata>')+'<resources>'+objects+'</resources><build p:UUID="2c7c17d8-22b5-4d84-8835-1976022ea369">'+build+'</build></model>';
  files['3D/_rels/3dmodel.model.rels']=xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+links+'</Relationships>';
@@ -93,6 +93,6 @@ $('export3mf').onclick=()=>{
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),120000);
   status.textContent='已生成 '+filename+'，请查看浏览器下载。';
- }catch(e){status.textContent='导出失败，请用 Chrome 或 Edge 重新打开。';console.error(e)}
+ }catch(e){status.textContent=e.message?.includes('四角')?e.message:'导出失败，请用 Chrome 或 Edge 重新打开。';console.error(e)}
  finally{button.disabled=false}
 };

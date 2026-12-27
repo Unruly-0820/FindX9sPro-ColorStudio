@@ -33,6 +33,11 @@ function dimensions(calls,scale,W,H,factor){
  if(visible[0]&&h>245)mark(0,[35.4,39,-10.86347],[35.4,39,-lipZ(s)],'唇高约 '+s.lip.toFixed(1),navy,1);
  const d=(s.seat?s.gap:40)/100;
  mark(0,[0,23.1,-1.8],[0,23.1-d/2,-1.8],'上下总隙 '+d.toFixed(2),navy,1);
+ if(s.fit>2){
+  const i=s.focusCorner,x=i%2?1:-1,y=i<2?1:-1;
+  const [wall,lip]=cornerPairs(s)[i],z=-lipZ(s)+1.1,dr=lip/100/Math.SQRT2;
+  mark(0,[32*x,73*y,z],[(32-dr)*x,(73-dr)*y,z],slotLabels[i]+' +'+mmCorner(wall)+'/'+mmCorner(lip),cyan,i%2);
+ }
  const slot=currentSlot,z=slotList(s)[slot]/10,x=(slot%2?1:-1)*((slot===2?29:27.55)-(s.fit?.7:1)),y=slot<2?75.9:-75.9;
  mark(0,[x,y,-lipZ(s)],[x,y,z-lipZ(s)],slotLabels[slot]+(z?'缝 '+z.toFixed(1):' 已封闭'),cyan,1);
  if($('portEdit').open&&!p){
